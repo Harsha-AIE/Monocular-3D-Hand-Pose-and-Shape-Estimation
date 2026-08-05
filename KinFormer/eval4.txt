@@ -1,0 +1,61 @@
+python project_5\evaluate.py --project 4 --checkpoint checkpoints_metro_topology\best_model.pth
+
+============================================================
+  Project 4 Evaluation
+  Checkpoint : checkpoints_metro_topology\best_model.pth
+  Device     : cuda
+  Samples    : 5000
+============================================================
+
+Val samples : 500
+Loaded: Project 4 HandModel (K=16, N=4)
+  [WARN] 501 missing keys
+  [WARN] 381 unexpected keys
+  Parameters : 383.7 M
+MANO model path: data/MANO/mano_v1_2/models
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+
+Running inference ...
+  0%|                                                         | 0/500 [00:00<?, ?sample/s]E:\sem 6\Computer vision\Project\project_5\model.py:435: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=torch.cuda.is_available()):
+100%|███████████████████████████████████████████████| 500/500 [00:45<00:00, 11.07sample/s]
+
+============================================================
+  RESULTS — Project 4
+============================================================
+  MPJPE          :  120.44 mm   (lower is better)
+  PA-MPJPE       :   11.87 mm   (lower is better)
+  PCK@10.0mm     :   6.53 %   (higher is better)
+  PCK@15.0mm     :   6.99 %   (higher is better)
+  PCK@20.0mm     :   7.61 %   (higher is better)
+  PCK@30.0mm     :   9.68 %   (higher is better)
+  AUC (0–50mm)   :  0.0953      (higher is better)
+  Vertex Error   :  128.64 mm   (lower is better)
+  Infer time     :    79.9 ms/frame
+  FPS            :    12.5 fps
+============================================================
+
+  PA-MPJPE percentiles:
+    Median (p50) : 11.80 mm
+    p90          : 15.04 mm
+    p95          : 16.25 mm
+
+  Per-joint MPJPE (mm):
+    Wrist         :  0.48 mm
+    Thumb_MCP     : 117.20 mm  ██████████████████████████████████████████████████████████       
+    Thumb_PIP     : 156.74 mm  ██████████████████████████████████████████████████████████████████████████████
+    Thumb_TIP     : 171.76 mm  █████████████████████████████████████████████████████████████████████████████████████
+    Index_MCP     : 121.51 mm  ████████████████████████████████████████████████████████████     
+    Index_PIP     : 156.88 mm  ██████████████████████████████████████████████████████████████████████████████
+    Index_TIP     : 171.41 mm  █████████████████████████████████████████████████████████████████████████████████████
+    Middle_MCP    : 103.34 mm  ███████████████████████████████████████████████████
+    Middle_PIP    : 124.23 mm  ██████████████████████████████████████████████████████████████   
+    Middle_TIP    : 138.47 mm  █████████████████████████████████████████████████████████████████████
+    Ring_MCP      : 108.03 mm  ██████████████████████████████████████████████████████
+    Ring_PIP      : 141.50 mm  ██████████████████████████████████████████████████████████████████████
+    Ring_TIP      : 163.57 mm  █████████████████████████████████████████████████████████████████████████████████
+    Pinky_MCP     : 48.18 mm  ████████████████████████
+    Pinky_PIP     : 85.44 mm  ██████████████████████████████████████████
+    Pinky_TIP     : 118.30 mm  ███████████████████████████████████████████████████████████      
+
+  Saved → results_project4.json

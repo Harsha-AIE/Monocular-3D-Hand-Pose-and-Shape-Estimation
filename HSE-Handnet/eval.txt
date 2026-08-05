@@ -1,0 +1,60 @@
+ python project_5\evaluate.py --project 5 --checkpoint checkpoints/best_model.pth
+
+============================================================
+  Project 5 Evaluation
+  Checkpoint : checkpoints/best_model.pth
+  Device     : cuda
+  Samples    : 5000
+============================================================
+
+Val samples : 500
+Loaded: Project 5 HandModel (K=16, N=4)
+  Parameters : 383.7 M
+MANO model path: data/MANO/mano_v1_2/models
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+
+Running inference ...
+  0%|                                                         | 0/500 [00:00<?, ?sample/s]E:\sem 6\Computer vision\Project\project_5\model.py:435: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=torch.cuda.is_available()):
+100%|███████████████████████████████████████████████| 500/500 [00:53<00:00,  9.26sample/s]
+
+============================================================
+  RESULTS — Project 5
+============================================================
+  MPJPE          :   73.88 mm   (lower is better)
+  PA-MPJPE       :    8.24 mm   (lower is better)
+  PCK@10.0mm     :   7.94 %   (higher is better)
+  PCK@15.0mm     :  10.20 %   (higher is better)
+  PCK@20.0mm     :  13.35 %   (higher is better)
+  PCK@30.0mm     :  21.43 %   (higher is better)
+  AUC (0–50mm)   :  0.1893      (higher is better)
+  Vertex Error   :   79.21 mm   (lower is better)
+  Infer time     :    97.0 ms/frame
+  FPS            :    10.3 fps
+============================================================
+
+  PA-MPJPE percentiles:
+    Median (p50) : 7.82 mm
+    p90          : 12.44 mm
+    p95          : 13.64 mm
+
+  Per-joint MPJPE (mm):
+    Wrist         :  0.12 mm
+    Thumb_MCP     : 72.25 mm  ████████████████████████████████████
+    Thumb_PIP     : 95.61 mm  ███████████████████████████████████████████████
+    Thumb_TIP     : 105.84 mm  ████████████████████████████████████████████████████
+    Index_MCP     : 75.35 mm  █████████████████████████████████████
+    Index_PIP     : 95.51 mm  ███████████████████████████████████████████████
+    Index_TIP     : 105.81 mm  ████████████████████████████████████████████████████
+    Middle_MCP    : 64.38 mm  ████████████████████████████████
+    Middle_PIP    : 77.29 mm  ██████████████████████████████████████
+    Middle_TIP    : 86.45 mm  ███████████████████████████████████████████
+    Ring_MCP      : 67.55 mm  █████████████████████████████████
+    Ring_PIP      : 85.61 mm  ██████████████████████████████████████████
+    Ring_TIP      : 95.95 mm  ███████████████████████████████████████████████
+    Pinky_MCP     : 30.04 mm  ███████████████
+    Pinky_PIP     : 52.24 mm  ██████████████████████████
+    Pinky_TIP     : 72.06 mm  ████████████████████████████████████
+
+  Saved → results_project5.json
+(.venv) PS E:\sem 6\Computer vision\Project> 
